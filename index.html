@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Lucas & Laís — Amor em Códigos</title>
+  <meta
+    name="description"
+    content="Uma página romântica premium criada para celebrar a história de Lucas e Laís com carinho, memórias e amor."
+  />
+
+  <meta property="og:title" content="Lucas & Laís — Amor em Códigos" />
+  <meta
+    property="og:description"
+    content="Uma história escrita em carinho, memórias e amor. Um presente digital feito para Lucas e Laís."
+  />
+  <meta property="og:image" content="imagem1.jpg" />
+  <meta property="og:type" content="website" />
+
+  <meta name="theme-color" content="#3b0714" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --wine-950: #25040d;
+      --wine-900: #3b0714;
+      --wine-800: #580d20;
+      --wine-700: #76142e;
+      --rose-100: #fff1f5;
+      --rose-200: #ffd7e2;
+      --rose-300: #f8a9bd;
+      --gold-200: #f7e4a9;
+      --gold-300: #e5c873;
+      --white: #ffffff;
+      --text: #3a1520;
+      --muted: #7d5864;
+      --glass: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --shadow-soft: 0 20px 60px rgba(59, 7, 20, 0.16);
+      --shadow-strong: 0 30px 90px rgba(37, 4, 13, 0.38);
+      --radius-lg: 30px;
+      --radius-md: 22px;
+      --radius-sm: 16px;
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 5%, rgba(248, 169, 189, 0.38), transparent 32%),
+        radial-gradient(circle at 90% 15%, rgba(247, 228, 169, 0.28), transparent 30%),
+        linear-gradient(180deg, #fff7fa 0%, #fff1f5 45%, #fbe3ea 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 75%);
+      z-index: -3;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .page {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      width: min(100% - 36px, var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 6vw, 4.2rem);
+      line-height: 1;
+      color: var(--wine-900);
+      letter-spacing: -0.04em;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      max-width: 680px;
+      margin: 0 auto 42px;
+      color: var(--muted);
+      text-align: center;
+      font-size: clamp(1rem, 2.5vw, 1.12rem);
+      line-height: 1.75;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 96px 0 70px;
+      background:
+        linear-gradient(135deg, rgba(37, 4, 13, 0.98), rgba(88, 13, 32, 0.92)),
+        radial-gradient(circle at 30% 20%, rgba(248, 169, 189, 0.32), transparent 30%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 200, 115, 0.22), transparent 68%);
+      top: -260px;
+      right: -220px;
+      filter: blur(4px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 169, 189, 0.2), transparent 70%);
+      bottom: -220px;
+      left: -160px;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 920px);
+      padding: clamp(34px, 7vw, 78px);
+      text-align: center;
+      border: 1px solid var(--glass-border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+      backdrop-filter: blur(18px);
+      border-radius: clamp(28px, 6vw, 54px);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 228, 169, 0.42);
+      background: rgba(247, 228, 169, 0.1);
+      color: var(--gold-200);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    .badge::before,
+    .badge::after {
+      content: "✦";
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(4rem, 15vw, 9.5rem);
+      line-height: 0.86;
+      letter-spacing: -0.08em;
+      margin-bottom: 26px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-200);
+      text-shadow: 0 12px 40px rgba(229, 200, 115, 0.25);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 34px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      line-height: 1.75;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 15px 26px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--wine-950);
+      background: linear-gradient(135deg, var(--gold-200), var(--gold-300));
+      box-shadow: 0 18px 42px rgba(229, 200, 115, 0.25);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 56px rgba(229, 200, 115, 0.34);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 0.82rem;
+      display: none;
+    }
+
+    /* Counter */
+    .counter-card {
+      padding: clamp(26px, 5vw, 46px);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(118, 20, 46, 0.08);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+    }
+
+    .counter-label {
+      text-align: center;
+      color: var(--wine-700);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+      margin-bottom: 22px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .time-box {
+      padding: 22px 14px;
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(180deg, #ffffff, #fff6f8);
+      border: 1px solid rgba(118, 20, 46, 0.08);
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(59, 7, 20, 0.08);
+    }
+
+    .time-box strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 9vw, 4.2rem);
+      line-height: 1;
+      color: var(--wine-900);
+      letter-spacing: -0.04em;
+    }
+
+    .time-box span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 410px;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(118, 20, 46, 0.08);
+      transform: translateZ(0);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 410px;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.7s ease, filter 0.7s ease;
+    }
+
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 55%, rgba(37, 4, 13, 0.48));
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.055);
+      filter: saturate(1.08);
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 2;
+      color: var(--white);
+    }
+
+    .photo-caption strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 1.45rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .photo-caption span {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      bottom: 20px;
+      left: 24px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold-300), rgba(118, 20, 46, 0.12));
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timeline-icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--wine-900), var(--wine-700));
+      color: var(--gold-200);
+      box-shadow: 0 16px 34px rgba(59, 7, 20, 0.22);
+      z-index: 1;
+      border: 3px solid #fff4f7;
+    }
+
+    .timeline-content {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(118, 20, 46, 0.08);
+      box-shadow: 0 16px 42px rgba(59, 7, 20, 0.08);
+    }
+
+    .timeline-content h3 {
+      font-family: "Playfair Display", serif;
+      color: var(--wine-900);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+
+    /* Letter */
+    .letter-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: clamp(28px, 6vw, 46px);
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(229, 200, 115, 0.9), rgba(255, 215, 226, 0.9), rgba(118, 20, 46, 0.55));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .letter-card {
+      border-radius: inherit;
+      padding: clamp(26px, 6vw, 54px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 247, 250, 0.92));
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .letter-seal {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--gold-200);
+      background: linear-gradient(135deg, var(--wine-900), var(--wine-700));
+      box-shadow: 0 18px 42px rgba(59, 7, 20, 0.24);
+      font-size: 1.8rem;
+    }
+
+    .letter-card h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      color: var(--wine-900);
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .letter-card > p {
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 640px;
+      margin: 0 auto 26px;
+    }
+
+    .letter-message {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(14px);
+      transition: max-height 1s ease, opacity 0.7s ease, transform 0.7s ease, margin-top 0.7s ease;
+    }
+
+    .letter-message.open {
+      max-height: 900px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 28px;
+    }
+
+    .letter-message-inner {
+      padding: clamp(22px, 5vw, 38px);
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(180deg, #ffffff, #fff3f6);
+      border: 1px solid rgba(118, 20, 46, 0.08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      text-align: left;
+    }
+
+    .letter-message-inner p {
+      color: #55303b;
+      line-height: 1.95;
+      font-size: clamp(1rem, 2.4vw, 1.08rem);
+      margin-bottom: 18px;
+    }
+
+    .letter-message-inner p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Final */
+    .final {
+      padding-bottom: 110px;
+    }
+
+    .final-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(34px, 7vw, 70px);
+      border-radius: clamp(30px, 6vw, 54px);
+      background:
+        linear-gradient(135deg, rgba(59, 7, 20, 0.96), rgba(118, 20, 46, 0.92)),
+        radial-gradient(circle at 70% 20%, rgba(229, 200, 115, 0.24), transparent 34%);
+      color: var(--white);
+      text-align: center;
+      box-shadow: var(--shadow-strong);
+    }
+
+    .final-card::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(247, 228, 169, 0.22);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .final-card h2 {
+      position: relative;
+      z-index: 1;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.2rem, 7vw, 4.8rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+    }
+
+    .final-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 690px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.8;
+      font-size: clamp(1rem, 2.6vw, 1.16rem);
+    }
+
+    .pulse-heart {
+      position: relative;
+      z-index: 1;
+      width: 74px;
+      height: 74px;
+      margin: 34px auto 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 2rem;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(247, 228, 169, 0.26);
+      }
+
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 18px rgba(247, 228, 169, 0);
+      }
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 5;
+      pointer-events: none;
+      color: rgba(118, 20, 46, 0.28);
+      font-size: 18px;
+      animation: floatHeart linear forwards;
+      filter: blur(0.1px);
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translate3d(var(--drift), -110vh, 0) rotate(28deg);
+        opacity: 0;
+      }
+    }
+
+    /* Back to top */
+    .top-button {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: var(--wine-950);
+      background: linear-gradient(135deg, var(--gold-200), var(--gold-300));
+      box-shadow: 0 16px 38px rgba(59, 7, 20, 0.22);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+      z-index: 20;
+      font-weight: 800;
+    }
+
+    .top-button.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .top-button:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Desktop improvements */
+    @media (min-width: 720px) {
+      .counter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+
+      .photo-card:nth-child(2) {
+        transform: translateY(34px);
+      }
+
+      .timeline {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .scroll-hint {
+        display: block;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding: 105px 0;
+      }
+
+      .timeline::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr 52px 1fr;
+        gap: 24px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content {
+        grid-column: 1;
+        text-align: right;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-icon {
+        grid-column: 2;
+      }
+
+      .timeline-item:nth-child(even) .timeline-icon {
+        grid-column: 2;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+        grid-column: 3;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .hero-card {
+        padding: 32px 20px;
+      }
+
+      .badge {
+        font-size: 0.72rem;
+      }
+
+      .primary-btn {
+        width: 100%;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .counter-card {
+        padding: 22px;
+      }
+
+      .time-box {
+        padding: 20px 10px;
+      }
+
+      .photo-card,
+      .photo-card img {
+        min-height: 390px;
+      }
+
+      .timeline-content {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-card reveal">
+          <div class="badge">Amor em Códigos</div>
+
+          <h1>Lucas <span>&</span> Laís</h1>
+
+          <p>
+            Uma história escrita em carinho, memórias e amor.
+          </p>
+
+          <button class="primary-btn" type="button" data-scroll="#contador">
+            Abrir nossa história
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-hint">Role para viver essa história</div>
+    </section>
+
+    <!-- CONTADOR -->
+    <section class="section" id="contador">
+      <div class="container">
+        <div class="counter-card reveal">
+          <div class="counter-label">Estamos juntos há</div>
+
+          <div class="counter-grid" aria-live="polite">
+            <div class="time-box">
+              <strong id="days">0</strong>
+              <span>Dias</span>
+            </div>
+
+            <div class="time-box">
+              <strong id="hours">0</strong>
+              <span>Horas</span>
+            </div>
+
+            <div class="time-box">
+              <strong id="minutes">0</strong>
+              <span>Minutos</span>
+            </div>
+
+            <div class="time-box">
+              <strong id="seconds">0</strong>
+              <span>Segundos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <h2 class="section-title reveal">Nossas memórias</h2>
+        <p class="section-subtitle reveal">
+          Alguns registros não são só fotos. São pedaços de uma história que merece ser lembrada com carinho.
+        </p>
+
+        <div class="gallery-grid">
+          <article class="photo-card reveal">
+            <img src="imagem1.jpg" alt="Foto especial de Lucas e Laís" loading="lazy" />
+            <div class="photo-caption">
+              <strong>Um instante nosso</strong>
+              <span>Daqueles que ficam guardados sem esforço.</span>
+            </div>
+          </article>
+
+          <article class="photo-card reveal">
+            <img src="imagem2.jpg" alt="Memória romântica de Lucas e Laís" loading="lazy" />
+            <div class="photo-caption">
+              <strong>Leveza no caminho</strong>
+              <span>Porque estar junto faz tudo parecer melhor.</span>
+            </div>
+          </article>
+
+          <article class="photo-card reveal">
+            <img src="imagem3.jpg" alt="Momento especial do casal Lucas e Laís" loading="lazy" />
+            <div class="photo-caption">
+              <strong>Carinho em detalhes</strong>
+              <span>O amor também mora nas pequenas coisas.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINHA DO TEMPO -->
+    <section class="section" id="linha-do-tempo">
+      <div class="container">
+        <h2 class="section-title reveal">Nossa linha do tempo</h2>
+        <p class="section-subtitle reveal">
+          Uma sequência simples, mas cheia de significado. O começo, os momentos, os detalhes e tudo que ainda vem.
+        </p>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-content">
+              <h3>O começo de tudo</h3>
+              <p>
+                Foi ali que a vida começou a escrever um capítulo diferente, daqueles que chegam sem pedir licença e mudam tudo.
+              </p>
+            </div>
+            <div class="timeline-icon" aria-hidden="true">♥</div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-icon" aria-hidden="true">♥</div>
+            <div class="timeline-content">
+              <h3>Nosso primeiro grande momento</h3>
+              <p>
+                Um daqueles dias que mostram que algumas pessoas não passam pela nossa vida à toa. Elas ficam.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-content">
+              <h3>As pequenas coisas</h3>
+              <p>
+                As risadas, as conversas, os cuidados e os detalhes do dia a dia. No fim, é isso que constrói o amor de verdade.
+              </p>
+            </div>
+            <div class="timeline-icon" aria-hidden="true">♥</div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-icon" aria-hidden="true">♥</div>
+            <div class="timeline-content">
+              <h3>O futuro que a gente constrói</h3>
+              <p>
+                Um passo de cada vez, com parceria, respeito e vontade de continuar escolhendo um ao outro todos os dias.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section class="section" id="carta">
+      <div class="container">
+        <div class="letter-wrap reveal">
+          <div class="letter-card">
+            <div class="letter-seal" aria-hidden="true">💌</div>
+
+            <h2>Uma carta para você</h2>
+
+            <p>
+              Algumas palavras foram guardadas aqui. Toque no botão para abrir essa parte da nossa história.
+            </p>
+
+            <button class="primary-btn" type="button" id="letterButton">
+              Ler carta
+              <span aria-hidden="true">♥</span>
+            </button>
+
+            <div class="letter-message" id="letterMessage">
+              <div class="letter-message-inner">
+                <p>Meu amor,</p>
+
+                <p>
+                  desde que você chegou, meus dias ganharam mais cor, mais calma e mais sentido.
+                </p>
+
+                <p>
+                  Estar com você é encontrar paz até nos dias corridos, é rir das pequenas coisas e sentir que a vida fica mais leve quando estamos juntos.
+                </p>
+
+                <p>
+                  Que a nossa história continue sendo construída com carinho, parceria, respeito e muitos momentos que ainda vamos guardar no coração.
+                </p>
+
+                <p>
+                  Eu te amo, Laís. Obrigado por ser parte tão bonita da minha vida.
+                </p>
+
+                <p>
+                  Com amor,<br />
+                  <strong>Lucas.</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="section final" id="final">
+      <div class="container">
+        <div class="final-card reveal">
+          <h2>Essa página é só uma pequena parte do que eu sinto por você.</h2>
+
+          <p>
+            Mas cada detalhe foi feito para lembrar o quanto nossa história é especial.
+          </p>
+
+          <div class="pulse-heart" aria-hidden="true">♥</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="top-button" id="topButton" type="button" aria-label="Voltar ao topo">
+    ↑
+  </button>
+
+  <script>
+    /*
+      Amor em Códigos — Lucas & Laís
+      Projeto em arquivo único, sem frameworks, pronto para GitHub Pages.
+    */
+
+    const relationshipStart = new Date("2024-07-15T00:00:00");
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    const letterButton = document.getElementById("letterButton");
+    const letterMessage = document.getElementById("letterMessage");
+    const topButton = document.getElementById("topButton");
+
+    function updateRelationshipCounter() {
+      const now = new Date();
+      const difference = now - relationshipStart;
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((difference / (1000 * 60)) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
+
+      daysElement.textContent = days;
+      hoursElement.textContent = String(hours).padStart(2, "0");
+      minutesElement.textContent = String(minutes).padStart(2, "0");
+      secondsElement.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateRelationshipCounter();
+    setInterval(updateRelationshipCounter, 1000);
+
+    /*
+      Rolagem suave para botões com data-scroll.
+    */
+    document.querySelectorAll("[data-scroll]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetSelector = button.getAttribute("data-scroll");
+        const targetElement = document.querySelector(targetSelector);
+
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      });
+    });
+
+    /*
+      Carta interativa.
+    */
+    letterButton.addEventListener("click", () => {
+      const isOpen = letterMessage.classList.toggle("open");
+
+      letterButton.innerHTML = isOpen
+        ? 'Carta aberta <span aria-hidden="true">♥</span>'
+        : 'Ler carta <span aria-hidden="true">♥</span>';
+    });
+
+    /*
+      Animação de entrada ao rolar.
+    */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.14
+      }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    /*
+      Botão voltar ao topo.
+    */
+    function handleTopButtonVisibility() {
+      if (window.scrollY > 600) {
+        topButton.classList.add("show");
+      } else {
+        topButton.classList.remove("show");
+      }
+    }
+
+    window.addEventListener("scroll", handleTopButtonVisibility);
+
+    topButton.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    /*
+      Corações flutuantes leves.
+      Frequência baixa para manter o visual elegante, sem poluir.
+    */
+    function createFloatingHeart() {
+      const heart = document.createElement("div");
+
+      heart.className = "floating-heart";
+      heart.textContent = "♥";
+
+      const size = Math.random() * 12 + 12;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 4 + 7;
+      const drift = `${Math.random() * 120 - 60}px`;
+
+      heart.style.left = `${left}vw`;
+      heart.style.fontSize = `${size}px`;
+      heart.style.animationDuration = `${duration}s`;
+      heart.style.setProperty("--drift", drift);
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createFloatingHeart, 1300);
+  </script>
+</body>
+</html>
